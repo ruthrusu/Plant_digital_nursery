@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head> </head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>plantdigitalnursery</title>
+    <link rel="stylesheet" href="tableau.css">
+    </head>
+    <body>
+        <main>
+           <header>
+            <p style="color:#0C9200; font-weight:bold">PLANT DIGITAL NURSERY</p>
+            <img src="imagelaitue/presquefooter.jpg" alt="laitue">
+            <p>ACCUEIL</p>
+            <img src="imagelaitue/presquefooter.jpg" alt="laitue">
+            <p>PERIODE DE SEMIS</p>
+            <img src="imagelaitue/presquefooter.jpg" alt="laitue">
+            <p>TEMPS DE LEVEE</p>
+            <img src="imagelaitue/presquefooter.jpg" alt="laitue">
+            <p >RECOLTE</p>
+            <img src="imagelaitue/presquefooter.jpg" alt="laitue">
+            <p>TEMPERATURE</p>
+            <img src="imagelaitue/presquefooter.jpg" alt="laitue">
+           </header>
+
+           <div class="vert"></div>
+<!--MENU-->
+           <div class="menu">
+            <a href="index.html">
+           <img style="width:25px; height:25px;" src="imagelaitue/menuheader.jpg" alt="menu">
+           <p style="font-family:Intel One Mono;margin-top:5px;"> RETOUR au MENU </p>
+           </a> 
+<!--TABLEAU-->      
+           <table>
+            <thead>
+                <tr>
+                    <th>Opérations effectuées</th>
+                    <th>Qui ?</th>
+                    <th>Date</th>
+                    <th>Opérations à venir</th>
+                    <th>Observations</th>
+                    <th>Supprimer</th>
+                </tr>
+            </thead>
+            <tbody id="tableau">
+                <tr>
+                    <td class="info1" contentditable="true" data-placeholder="ex: Semis"></td>
+                    <td class="info2" contentditable="true" data-placeholder="ex: Koffi Diabaté"></td>
+                    <td class="info3" contentditable="true" data-placeholder="mm/dd/yyyy"></td>
+                    <td class="info4" contentditable="true" data-placeholder="ex: préparer le sol"></td>
+                    <td class="info5" contentditable="true" data-placeholder="ex: Sol sec, reforcer"></td>
+                    <td><button onclick="supprimerLigne(this)">❎</button></td>
+                </tr>
+            </tbody>
+           </table>
+           <button id="ajouter" onclick="ajouter()">Ajouter une ligne</button>
+
+        </main>
+    </body>
+    <script src="tableau.js"></script>
+    <footer>
+        <p style="color:#0C9200;margin-left:30px;font-weight:bold">PLANT DIGITAL NURSERY</p>    
+        <p style="color:white;">Nous vous aidons à réussir votre culture de laitue et en prendre soin via le carnet de soin</p>
+        <p style="color:white; margin-right:30px;">Un Projet de Digital Farming School  |  copyright</p>
+        </div>
+    </footer>
+</html>
