@@ -24,7 +24,7 @@ header >p{
     background-color:#CFE39E;
 }
 
-.menu>a{
+.menu a{
    background-color:#0C9200;
    color:white;
    display:flex;
@@ -37,7 +37,7 @@ header >p{
    transition: 0.3s;
    cursor: pointer;     
 }
-.menu>a:hover{
+.menu a:hover{
    transform:scale(1.05);
 }
 table{
@@ -80,6 +80,7 @@ td[contenteditable="true"]:empty::before {
 
 #ajouter:hover {
   background-color: #2e7d32;
+  color:white;
 }
 
 footer{
