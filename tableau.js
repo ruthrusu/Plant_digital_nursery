@@ -61,15 +61,16 @@ barrederecherche.addEventListener('keydown',(e)=>{
     if(pages[motCle]){
       window.location.href = pages[motCle];
     } else{
-      // alert("essai")
+      // creation boite d'alerte
           const boxAlerte= document.createElement("div");
           const titre= document.createElement("h4");
           const msgAlerte= document.createElement("p");
           const ok= document.createElement("button");
+          const blocage = document.createElement("div");
 
           ok.textContent= `❎`
           titre.textContent= `Alerte`
-          msgAlerte.textContent= `Désolé, votre mot (${motCle} est introuvable. Veuillez le changer. Merci!)`
+          msgAlerte.textContent= `Désolé, votre mot (${motCle}) est introuvable. Veuillez le changer. Merci!`
 
           boxAlerte.appendChild(ok);
           boxAlerte.appendChild(titre);
@@ -78,24 +79,39 @@ barrederecherche.addEventListener('keydown',(e)=>{
           ok.style.border= "none";
           ok.style.backgroundColor="transparent";
 
+
           boxAlerte.style.backgroundColor= "#CFE39E";
           boxAlerte.style.display= "flex";
           boxAlerte.style.flexDirection= "column";
-          boxAlerte.style.marginTop= "25px";
-          boxAlerte.style.color= "#f70101";
+          boxAlerte.style.color= "#000000";
           boxAlerte.style.borderRadius= "15px";
           boxAlerte.style.textAlign="center";
-          boxAlerte.style.zIndex="3";
           boxAlerte.style.width = "20%";
           boxAlerte.style.border="1px solid #0C9200";
           boxAlerte.style.gap= "10px";
-          boxAlerte.style.bottom= "75%";
+          boxAlerte.style.position = "fixed";
+          boxAlerte.style.top = "15%";
+          boxAlerte.style.left = "70%";
+          boxAlerte.style.zIndex = "999";
+          document.body.style.overflow = "hidden";
 
+
+          blocage.style.position = "fixed";
+          blocage.style.top = "0px";
+          blocage.style.left = "0px";
+          blocage.style.width = "100%";
+          blocage.style.height = "100%";
+          blocage.style.backgroundColor = "rgba(0, 0, 0, 0.5)"; 
+          blocage.style.zIndex = "998";
+
+          document.body.appendChild(blocage);
           body.append(boxAlerte);
 
           //fonction du boutton ok
           ok.addEventListener("click", function(){
-            boxAlerte.remove();  
+            boxAlerte.remove();
+            blocage.remove();
+            document.body.style.overflow = ""; 
           });
     }
   }
