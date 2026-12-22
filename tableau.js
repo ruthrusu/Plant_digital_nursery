@@ -43,7 +43,7 @@ function supprimerLigne(bouton) {
 const barreDeRecherche = document.querySelector("#barrederecherche");
 const pages= {"semi":"semi.html", "graine":"semi.html", "trou":"semi.html", "repiquage":"repiquage.html","plante":"repiquage.html","outil":"suivi.html","matériels":"suivi.html"};
 
-input.addEventListener('keydown',(e)=>{
+barrederecherche.addEventListener('keydown',(e)=>{
   if(e.key === 'Enter'){
     e.preventDefault();
     const motCle = barreDeRecherche.value.trim().toLowerCase();
@@ -55,4 +55,5 @@ input.addEventListener('keydown',(e)=>{
     }
   }
 });
+
 
