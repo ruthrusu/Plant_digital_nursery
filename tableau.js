@@ -39,9 +39,19 @@ function supprimerLigne(bouton) {
 
 //Pour la barre de recherche
 
+const body= document.querySelector("body")
+
 
 const barreDeRecherche = document.querySelector("#barrederecherche");
-const pages= {"semi":"semi.html", "graine":"semi.html", "trou":"semi.html", "repiquage":"repiquage.html","plante":"repiquage.html","outil":"suivi.html","matériels":"suivi.html"};
+const pages={
+  "semi":"semi.html", 
+  "graine":"semi.html",
+  "trou":"semi.html",
+  "repiquage":"repiquage.html",
+  "plante":"repiquage.html",
+  "outil":"suivi.html",
+  "matériels":"suivi.html"
+};
 
 barrederecherche.addEventListener('keydown',(e)=>{
   if(e.key === 'Enter'){
@@ -51,9 +61,46 @@ barrederecherche.addEventListener('keydown',(e)=>{
     if(pages[motCle]){
       window.location.href = pages[motCle];
     } else{
-       alert(`Désolé aucune page ne correspont à votre mot: "${motCle}" veillez entrer un autre mot.`);
+      // alert("essai")
+          const boxAlerte= document.createElement("div");
+          const titre= document.createElement("h4");
+          const msgAlerte= document.createElement("p");
+          const ok= document.createElement("button");
+
+          ok.textContent= `❎`
+          titre.textContent= `Alerte`
+          msgAlerte.textContent= `Désolé, votre mot (${motCle} est introuvable. Veuillez le changer. Merci!)`
+
+          boxAlerte.appendChild(ok);
+          boxAlerte.appendChild(titre);
+          boxAlerte.appendChild(msgAlerte);
+
+          ok.style.border= "none";
+          ok.style.backgroundColor="transparent";
+
+          boxAlerte.style.backgroundColor= "#CFE39E";
+          boxAlerte.style.display= "flex";
+          boxAlerte.style.flexDirection= "column";
+          boxAlerte.style.marginTop= "25px";
+          boxAlerte.style.color= "#f70101";
+          boxAlerte.style.borderRadius= "15px";
+          boxAlerte.style.textAlign="center";
+          boxAlerte.style.zIndex="3";
+          boxAlerte.style.width = "20%";
+          boxAlerte.style.border="1px solid #0C9200";
+          boxAlerte.style.gap= "10px";
+          boxAlerte.style.bottom= "75%";
+
+          body.append(boxAlerte);
+
+          //fonction du boutton ok
+          ok.addEventListener("click", function(){
+            boxAlerte.remove();  
+          });
     }
   }
 });
+
+ 
 
 
