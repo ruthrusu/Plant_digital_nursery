@@ -117,6 +117,8 @@ barrederecherche.addEventListener('keydown',(e)=>{
   }
 });
 
+ // Element navabarre déroulant:
+
  
 
 
